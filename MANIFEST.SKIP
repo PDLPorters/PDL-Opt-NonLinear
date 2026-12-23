@@ -41,6 +41,6 @@ RCS
 ^xt/
 ^cover_db/
 \.gc(ov|no|da)$
-pp-\w*\.c$
+pp-\w*\.[ch]$
 ^blib/
 ^NonLinear\.(c|pm|xs)$

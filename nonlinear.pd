@@ -18,13 +18,11 @@ pp_setversion($VERSION);
 
 use ExtUtils::F77;
 my $after = ExtUtils::F77->trail_ ? '##_' : '';
-pp_addhdr("
-#define PDL_FORTRAN(x) x$after
-");
 
-pp_addhdr('
+pp_addhdr(pp_line_numbers(__LINE__, <<EOF));
+#define PDL_FORTRAN(x) x$after
 #include<asa_usr_asa.h>
-void select_init();
+void select_init(void);
 #include <math.h>
 #include <stdio.h>
 #include <string.h>
@@ -37,7 +35,8 @@ extern double fixy0(double a);
 #define yn(a,b) fixyn(a,b)
 extern double fixyn(int a, double b);
 #endif
-');
+#include "params.h"
+EOF
 
 ## handle various cases of 'finite'
 #
@@ -48,21 +47,6 @@ pp_addhdr('
 #include <float.h>
 ');
 }
-pp_addhdr('
-/* avoid annoying warnings */
-typedef int logical;
-typedef logical integer;
-typedef logical ftnlen;
-#ifdef __cplusplus
-typedef float (*paramf)(...);
-typedef double (*paramd)(...);
-typedef void (*paramv)(...);
-#else
-typedef float (*paramf)();
-typedef double (*paramd)();
-typedef void (*paramv)();
-#endif
-');
 
 # patch from Albert Chin
 if ($^O =~ /hpux/) {

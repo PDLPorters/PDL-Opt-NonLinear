@@ -140,14 +140,7 @@
 #include <stdio.h>
 #include <math.h>
 #include <float.h>
-
-#ifdef __cplusplus
-typedef double (*paramd)(...);
-#else
-typedef double (*paramd)();
-#endif
-
-
+#include "params.h"
 
 /* given a point, look for a better one nearby, one coord at a time */
 double

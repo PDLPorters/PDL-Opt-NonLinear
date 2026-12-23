@@ -3,22 +3,10 @@
 #include "pdl.h"
 #include "pdlcore.h"
 #include "asa.h"
+#include "params.h"
 
 #define PDL PDL_Opt_NonLinear
 extern Core *PDL;
-
-typedef int logical;
-typedef logical integer;
-typedef logical ftnlen;
-#ifdef __cplusplus
-typedef float (*paramf)(...);
-typedef double (*paramd)(...);
-typedef void (*paramv)(...);
-#else
-typedef float (*paramf)();
-typedef double (*paramd)();
-typedef void (*paramv)();
-#endif
 
 pdl    *pdl1, *pdl2, *pdl3, *pdl4, *pdl5;
 SV    *sv_pdl1, *sv_pdl2, *sv_pdl3, *sv_pdl4, *sv_pdl5;
@@ -1007,7 +995,7 @@ double asa_wrapper (double *x,
    return ret;
 }
 
-void select_init() {
+void select_init(void) {
    dTHX;
    pdl1 = PDL->pdlnew();
    pdl2 = PDL->pdlnew();
