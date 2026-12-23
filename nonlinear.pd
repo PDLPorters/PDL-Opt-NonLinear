@@ -2026,11 +2026,12 @@ pp_def("cgfam",
     }
 end:
     $maxit() = i;
-    if (finish == 1)
+    if (finish == 1) {
         if (stop == 1 )
             $info() = 1;
         else
             $info() = 2;
+    }
 EOF
     Doc =>'
 =for ref
