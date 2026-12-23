@@ -2,5 +2,5 @@ NonLinear.bs
 NonLinear.c
 NonLinear.pm
 NonLinear.xs
-**/pp-*.[co]*
+**/pp-*.[cho]*
 **/*.o
