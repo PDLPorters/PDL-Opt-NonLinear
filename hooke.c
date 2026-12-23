@@ -144,7 +144,7 @@
 
 /* given a point, look for a better one nearby, one coord at a time */
 double
-best_nearby(int nvars, paramd func, double *delta, double *point, double prevbest)
+best_nearby(int nvars, hooke_func func, double *delta, double *point, double prevbest)
 {
 	   double	   *z;
 	   double	   minf, ftmp;
@@ -179,7 +179,7 @@ best_nearby(int nvars, paramd func, double *delta, double *point, double prevbes
 
 
 int
-hooke(int nvars, paramd func, double *startpt, double *endpt, double rho, double epsilon, int itermax)
+hooke(int nvars, hooke_func func, double *startpt, double *endpt, double rho, double epsilon, int itermax)
 {
 	   double	   *delta;
 	   double	   newf, fbefore, steplength, tmp;
